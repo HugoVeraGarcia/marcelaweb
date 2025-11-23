@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recicla con Propósito - Un Futuro Sostenible</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1ABC9C 0%, #16A085 100%);
+            color: white;
+            padding: 180px 2rem 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=1600&h=900&fit=crop') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background: #F39C12;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            background: #E67E22;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Sección 3R */
+        .tres-r {
+            padding: 80px 2rem;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2C3E50;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .card-reducir .card-icon {
+            background: linear-gradient(135deg, #3498DB, #2980B9);
+        }
+
+        .card-reutilizar .card-icon {
+            background: linear-gradient(135deg, #F39C12, #E67E22);
+        }
+
+        .card-reciclar .card-icon {
+            background: linear-gradient(135deg, #2ECC71, #27AE60);
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2C3E50;
+        }
+
+        .card p {
+            color: #7F8C8D;
+            line-height: 1.8;
+        }
+
+        /* Sección de Beneficios */
+        .beneficios {
+            padding: 80px 2rem;
+            background: white;
+        }
+
+        .beneficios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .beneficio-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .beneficio-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .beneficio-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #2C3E50;
+        }
+
+        /* Sección de Estadísticas */
+        .estadisticas {
+            background: linear-gradient(135deg, #3b4c5d 0%, #586c81 100%);
+            color: white;
+            padding: 80px 2rem;be
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #2ECC71;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Sección de Cómo Reciclar */
+        .como-reciclar {
+            padding: 80px 2rem;
+            background: #ECF0F1;
+        }
+
+        .pasos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .paso {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .paso-numero {
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2ECC71, #27AE60);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .paso h4 {
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            color: #2C3E50;
+            font-size: 1.3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2C3E50;
+            color: white;
+            padding: 40px 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #2ECC71;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .cards-container,
+            .beneficios-grid,
+            .pasos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">♻️ EcoFuturo</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#tresr">Las 3R</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#impacto">Impacto</a></li>
+                <li><a href="#como">Cómo Reciclar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Un Futuro Sin Residuos</h1>
+            <p>Trabajemos juntos por un planeta más limpio y sostenible. Cada acción cuenta, cada elección importa.</p>
+            <button class="cta-button">¡Únete al Cambio!</button>
+        </div>
+    </section>
+
+    <!-- Sección 3R -->
+    <section class="tres-r" id="tresr">
+        <div class="container">
+            <h2 class="section-title">Las 3R de la Sostenibilidad</h2>
+            <div class="cards-container">
+                <div class="card card-reducir">
+                    <div class="card-icon">🔵</div>
+                    <h3>Reducir</h3>
+                    <p>El primer paso hacia la sostenibilidad es consumir menos. Evita compras innecesarias y opta por productos con menos embalaje. Cada producto no comprado es un residuo menos.</p>
+                </div>
+                <div class="card card-reutilizar">
+                    <div class="card-icon">🟡</div>
+                    <h3>Reutilizar</h3>
+                    <p>Dale una segunda vida a los objetos. Repara, dona o transforma productos antes de desecharlos. La creatividad es tu mejor aliada para reducir residuos.</p>
+                </div>
+                <div class="card card-reciclar">
+                    <div class="card-icon">🟢</div>
+                    <h3>Reciclar</h3>
+                    <p>Convierte los residuos en recursos. Separa correctamente tus desechos y deposítalos en los contenedores adecuados. El reciclaje cierra el ciclo de vida de los materiales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section class="beneficios" id="beneficios">
+        <div class="container">
+            <h2 class="section-title">¿Por Qué Reciclar?</h2>
+            <div class="beneficios-grid">
+                <div class="beneficio-item">
+                    <div class="beneficio-icon">🌍</div>
+                    <h4>Protege el Planeta</h4>
+                    <p>Reduce la contaminación y preserva los ecosistemas naturales</p>
+                </div>
+                <div class="beneficio-item">
+                    <div class="beneficio-icon">⚡</div>
+                    <h4>Ahorra Energía</h4>
+                    <p>Reciclar consume menos energía que producir desde cero</p>
+                </div>
+                <div class="beneficio-item">
+                    <div class="beneficio-icon">💧</div>
+                    <h4>Conserva Recursos</h4>
+                    <p>Protege agua, minerales y otros recursos naturales limitados</p>
+                </div>
+                <div class="beneficio-item">
+                    <div class="beneficio-icon">🌱</div>
+                    <h4>Futuro Sostenible</h4>
+                    <p>Garantiza un planeta habitable para las próximas generaciones</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="estadisticas" id="impacto">
+        <div class="container">
+            <h2 class="section-title">Nuestro Impacto</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="85">0</div>
+                    <div class="stat-label">% de Material Reciclable</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">% Menos de Energía</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="70">0</div>
+                    <div class="stat-label">% Reducción de Emisiones</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="95">0</div>
+                    <div class="stat-label">% Menos de Residuos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo Reciclar -->
+    <section class="como-reciclar" id="como">
+        <div class="container">
+            <h2 class="section-title">Cómo Empezar a Reciclar - Modo MARCELA</h2>
+            <div class="pasos-grid">
+                <div class="paso">
+                    <div class="paso-numero">1</div>
+                    <h4>Manejo</h4>
+                    <p>Manipula correctamente los residuos desde el momento en que los generas, evitando contaminarlos o mezclarlos inadecuadamente.</p>
+                </div>
+                <div class="paso">
+                    <div class="paso-numero">2</div>
+                    <h4>Acopio</h4>
+                    <p>Recolecta y almacena temporalmente los materiales reciclables en un espacio designado antes de su clasificación.</p>
+                </div>
+                <div class="paso">
+                    <div class="paso-numero">3</div>
+                    <h4>Revisión</h4>
+                    <p>Examina cada material para identificar su tipo, estado y viabilidad para ser reciclado correctamente.</p>
+                </div>
+                <div class="paso">
+                    <div class="paso-numero">4</div>
+                    <h4>Clasificación</h4>
+                    <p>Separa los residuos según su tipo: papel, plástico, vidrio, metal y orgánicos en contenedores diferenciados.</p>
+                </div>
+                <div class="paso">
+                    <div class="paso-numero">5</div>
+                    <h4>Elección</h4>
+                    <p>Selecciona el método de reciclaje más adecuado para cada tipo de material según sus características.</p>
+                </div>
+                <div class="paso">
+                    <div class="paso-numero">6</div>
+                    <h4>Limpieza</h4>
+                    <p>Lava y seca los envases para eliminar residuos que puedan contaminar el proceso de reciclaje.</p>
+                </div>
+                <div class="paso">
+                    <div class="paso-numero">7</div>
+                    <h4>Activación</h4>
+                    <p>Deposita los materiales en los contenedores apropiados para iniciar su transformación en nuevos productos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>© 2024 EcoFuturo - Trabajando por un planeta sin residuos</p>
+            <p style="margin-top: 1rem;">Juntos construimos un futuro más sostenible ♻️</p>
+            <div class="social-links">
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="YouTube">📺</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Registro del plugin ScrollTrigger y ScrollToPlugin
+        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+        // Animación del Hero
+        gsap.from('.hero-content h1', {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.hero-content p', {
+            duration: 1,
+            y: 30,
+            opacity: 0,
+            delay: 0.3,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.cta-button', {
+            duration: 1,
+            scale: 0.8,
+            opacity: 0,
+            delay: 0.6,
+            ease: 'back.out(1.7)'
+        });
+
+        // Animación de las tarjetas 3R
+        gsap.from('.card', {
+            scrollTrigger: {
+                trigger: '.cards-container',
+                start: 'top 80%',
+            },
+            duration: 0.8,
+            y: 100,
+            opacity: 0,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+
+        // Animación de beneficios
+        gsap.from('.beneficio-item', {
+            scrollTrigger: {
+                trigger: '.beneficios-grid',
+                start: 'top 80%',
+            },
+            duration: 0.6,
+            scale: 0.5,
+            opacity: 0,
+            stagger: 0.15,
+            ease: 'back.out(1.7)'
+        });
+
+        // Animación de contadores en estadísticas
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        statNumbers.forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-target'));
+            
+            ScrollTrigger.create({
+                trigger: stat,
+                start: 'top 80%',
+                onEnter: () => {
+                    gsap.to(stat, {
+                        innerHTML: target,
+                        duration: 2,
+                        snap: { innerHTML: 1 },
+                        ease: 'power1.out',
+                        onUpdate: function() {
+                            stat.innerHTML = Math.ceil(stat.innerHTML) + '%';
+                        }
+                    });
+                }
+            });
+        });
+
+        // Animación de pasos
+        gsap.from('.paso', {
+            scrollTrigger: {
+                trigger: '.pasos-grid',
+                start: 'top 80%',
+            },
+            duration: 0.8,
+            x: -100,
+            opacity: 0,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+
+        // Efecto parallax en el hero content
+        gsap.to('.hero-content', {
+            scrollTrigger: {
+                trigger: '.hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+            },
+            y: 100,
+            opacity: 0.5,
+            ease: 'none'
+        });
+
+        // Animación del botón CTA con hover
+        const ctaButton = document.querySelector('.cta-button');
+        ctaButton.addEventListener('mouseenter', () => {
+            gsap.to(ctaButton, {
+                scale: 1.05,
+                duration: 0.3,
+                ease: 'power2.out'
+            });
+        });
+
+        ctaButton.addEventListener('mouseleave', () => {
+            gsap.to(ctaButton, {
+                scale: 1,
+                duration: 0.3,
+                ease: 'power2.out'
+            });
+        });
+
+        // Smooth scroll para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const offsetTop = target.offsetTop - 50;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
